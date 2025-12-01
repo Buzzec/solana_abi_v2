@@ -1,0 +1,16 @@
+[package]
+name = "solana_abi_v2"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+std = []
+bytemuck = ["dep:bytemuck", "solana-address/bytemuck"]
+fake_bpf = []
+
+[dependencies]
+bytemuck = { version = "1.24.0", optional = true, features = ["derive"] }
+solana-address = { version = "2.0.0", features = ["copy"] }
+solana-instruction-error = "2.1.0"
+derive_more = { version = "2.0.1", default-features = false, features = ["full"] }
